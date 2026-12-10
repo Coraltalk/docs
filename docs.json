@@ -35,7 +35,9 @@
             "group": "Integrations",
             "pages": [
               "integrations/canvas-integration",
-              "integrations/moodle-integration"
+              "integrations/moodle-integration",
+              "integrations/google-classroom-integration",
+              "integrations/brightspace-integration"
             ]
           },
           {
