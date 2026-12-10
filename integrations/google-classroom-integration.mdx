@@ -1,0 +1,333 @@
+---
+title: "Google Classroom integration"
+description: "Connect a teacher's Google account to sync the class roster, import course files, create coursework, and send oral grades back to Classroom"
+icon: "link"
+---
+
+Connect a teacher's Google account so Coraltalk can bring in the class roster, import course files, create coursework, and send oral grades back to Classroom.
+
+Coraltalk connects with Google sign-in (OAuth). The teacher who owns the Classroom courses approves access once. Coraltalk stores that approval so roster sync, file import, and grade push keep working after the teacher leaves the page. Each teacher connects their own Google account.
+
+## Integration benefits
+
+<CardGroup cols={2}>
+  <Card title="Roster sync" icon="users">
+    Students on an active Classroom course are matched to this Coraltalk class by email. Anyone still unmatched can be linked by hand on the class list.
+  </Card>
+
+  <Card title="Grade sync" icon="arrow-right-arrow-left">
+    A finished oral evaluation can write a numeric grade onto a Classroom assignment that was created from Coraltalk. Teachers can also push grades on demand.
+  </Card>
+
+  <Card title="Coursework from Coraltalk" icon="file-pen">
+    From an oral assessment, the teacher creates a published Classroom assignment (name and points) and links it in one step.
+  </Card>
+
+  <Card title="Materials import" icon="folder-open">
+    Drive files attached to the course can be imported into the Knowledge Library when the file type is one Coraltalk can read.
+  </Card>
+</CardGroup>
+
+## Setup overview
+
+There is one connection method. Open the panel that matches what you need.
+
+<Tabs>
+  <Tab title="Connect with Google">
+    **The method**
+
+    - From **Integrations**, **Connect with Google Classroom** opens Google's consent screen
+    - When the teacher approves, Coraltalk saves the connection and shows **Connected**
+    - The same connection is what Class list, Knowledge Library, and grade sync use
+    - There is no URL, access-token, developer key, or client ID to paste
+
+    - **Where:** Class → Integrations → Google Classroom
+    - **Who signs in:** The Google account that teaches the courses
+    - **Afterward:** Sync the class list, import files, and link an oral assessment
+  </Tab>
+
+  <Tab title="What students still do">
+    **Students stay in Coraltalk**
+
+    - Students use their Coraltalk login
+    - This connection does not sign them in from Classroom
+    - Coraltalk is not added to the Classroom course menu
+    - They join with the class link, class code, or an add from the teacher, the same way as a class that is not connected to Classroom
+
+    See [Student experience](#student-experience) below.
+  </Tab>
+</Tabs>
+
+## Who should set this up?
+
+<AccordionGroup>
+  <Accordion title="Individual teachers (recommended)">
+    **Best for**: The teacher who owns the Classroom courses
+
+    The teacher opens **Integrations** in the class and chooses **Connect with Google Classroom**. They sign in with the Google account that is a teacher on those courses and approve every permission Google shows. The connection belongs to that Coraltalk user. Another teacher in the same school connects their own Google account.
+  </Accordion>
+
+  <Accordion title="Google Workspace admins">
+    **Best for**: Schools that block teachers from approving third-party apps
+
+    A Workspace admin steps in only when the school blocks teachers from approving third-party apps. After the admin allows Coraltalk, the teacher runs **Connect with Google Classroom** again. There is no developer key, client ID, or school-wide token for the teacher to paste.
+  </Accordion>
+</AccordionGroup>
+
+## Prerequisites
+
+Before connecting:
+
+<Steps>
+  <Step title="Coraltalk teacher account">
+    Sign in to the class you want to connect. The Google connection is saved on this teacher account.
+  </Step>
+
+  <Step title="Google teacher account">
+    Use the Google account that teaches the Classroom courses. Coraltalk lists active courses where that account is a teacher.
+  </Step>
+
+  <Step title="Matching student emails">
+    Students should already be on the Coraltalk class list with the same email as their Google Classroom profile. Sync matches on that email.
+  </Step>
+</Steps>
+
+## Connect Google Classroom
+
+<Steps>
+  <Step title="Open Integrations">
+    In the class, open **Integrations**. Google Classroom is listed as "Import students and course materials, and send grades back."
+  </Step>
+
+  <Step title="Choose Connect with Google Classroom">
+    Coraltalk sends you to Google. There is no URL or access-token field for Classroom.
+  </Step>
+
+  <Step title="Sign in as the course teacher">
+    Use the Google account that teaches the courses you want to sync. Stay in the same browser where you are signed in to Coraltalk.
+  </Step>
+
+  <Step title="Approve every permission">
+    Allow course list, class roster, student emails, creating assignments and posting grades, and read-only access to Drive files on the course. Also allow ongoing access so grade sync can run later.
+  </Step>
+
+  <Step title="Confirm Connected">
+    Google returns you to Coraltalk. The row shows **Connected**, with the Google account name. If it shows **Needs attention**, connect again.
+  </Step>
+</Steps>
+
+## Permissions Google asks for
+
+Courses you teach, the student roster, profile emails used for matching, coursework create and grade write, and read-only Drive files attached to the course.
+
+<Warning>
+Denying any of these stops the connection. Coraltalk does not ask for full Drive access.
+</Warning>
+
+## Using the integration (teachers)
+
+After the account is connected, three actions are available in the class.
+
+### Sync the class list
+
+<Steps>
+  <Step title="Open Class list">
+    Choose **Sync with Google Classroom**. The button appears after the account is connected.
+  </Step>
+
+  <Step title="Pick the active course">
+    Search the courses where this Google account is a teacher. Inactive and archived courses are left out of the list. Choosing a course saves it as the default course for this class.
+  </Step>
+
+  <Step title="Review the match">
+    Coraltalk matches each class-list email to the Classroom profile email. The result splits into matched, already linked, and unmatched.
+  </Step>
+
+  <Step title="Link anyone left over">
+    On the class list, the Google Classroom column can link a Coraltalk student to a specific Classroom student when the emails differ.
+  </Step>
+</Steps>
+
+### Import course materials
+
+<Steps>
+  <Step title="Open Knowledge Library">
+    In **Customize**, open the Knowledge Library and choose **Import from Google Classroom**.
+  </Step>
+
+  <Step title="Select the course and the files">
+    Coraltalk reads Drive files attached to coursework and to course materials. Import the files you want in the library.
+  </Step>
+
+  <Step title="Use supported file types">
+    PDF, Word (.doc, .docx), PowerPoint (.pptx), and plain text (.txt) can be imported. Google Docs, Sheets, and Slides are skipped. Files the teacher cannot open in Drive are skipped.
+  </Step>
+</Steps>
+
+### Link an oral assessment and send grades
+
+<Steps>
+  <Step title="Open the oral assessment">
+    On the assessment, choose **Link to Google Classroom**. The badge is available once Google Classroom is connected.
+  </Step>
+
+  <Step title="Choose the Classroom course">
+    If this class already has a default course, that course opens first. You can pick another active course.
+  </Step>
+
+  <Step title="Create the assignment">
+    Choose **Create New Assignment**. The name starts as the oral assessment name. Points start at 100. **Create & Link** publishes the assignment in Classroom and links it. The description is "Oral assessment created from Coral Talk:" plus the assessment name. The link dialog does not ask for a due date.
+  </Step>
+
+  <Step title="Or link coursework Coraltalk already created">
+    Assignments in the list that Coraltalk created, and that have a point value, can be linked. Other Classroom assignments are marked unsupported grading and cannot be selected. Google only lets the app that created the coursework post grades to it.
+  </Step>
+
+  <Step title="Turn on auto-sync if you want grades to move themselves">
+    The linked badge shows the assignment name, the point value, and an auto-sync switch. Auto-sync starts off. With it on, a completed evaluation writes the grade in the background. With it off, use **Sync to Google Classroom** on a submission, or **Sync to Google Classroom** on the results table for the grades that are not synced yet.
+  </Step>
+</Steps>
+
+## Student experience
+
+<Steps>
+  <Step title="Join the Coraltalk class">
+    The student joins with the class link, class code, or an add from the teacher, the same way as a class that is not connected to Classroom.
+  </Step>
+
+  <Step title="Complete the oral assignment in Coraltalk">
+    The student opens Coraltalk and does the oral assessment there. Classroom holds the grade column for that work.
+  </Step>
+
+  <Step title="See the grade in Classroom">
+    After a successful sync, the numeric grade is on the linked Classroom assignment. When Classroom allows it, Coraltalk also returns the submission so the student can see the grade.
+  </Step>
+</Steps>
+
+<Info>
+Students use their Coraltalk login. This connection does not sign them in from Classroom and does not add Coraltalk to the Classroom course menu.
+</Info>
+
+## Grade sync behavior
+
+The number written to Classroom is the Coraltalk overall score divided by the max score, multiplied by the Classroom point value. A score of 8 out of 10 on a 100-point assignment is 80. If the evaluation has no max score, Coraltalk uses 10.
+
+| Event | Google Classroom update |
+|-------|-------------------------|
+| Evaluation completes and auto-sync is on | Numeric grade is written, then the submission is returned when Classroom allows a return |
+| Auto-sync is off, or the score was changed without a new evaluation | No automatic write. Teacher uses **Sync to Google Classroom** on the submission, or the bulk **Sync to Google Classroom** button |
+| Teacher syncs again after the Coraltalk score changes | The new numeric grade replaces the grade already on that Classroom submission |
+| Student has not turned the Classroom work in | The grade is still saved. Returning the submission is attempted and skipped when Classroom rejects it |
+| Student email was not linked | That student's grade is skipped |
+| Assignment was created in Classroom, not from Coraltalk | It cannot be linked for grade sync |
+
+<Warning>
+Coraltalk is the source of the score. A later sync from Coraltalk overwrites the numeric grade on that Classroom assignment. Change the score in Coraltalk, then sync again, if the Classroom grade should change. Written feedback from the evaluation is not posted to Classroom.
+</Warning>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Connect does not finish">
+    **Check**:
+    1. You stayed signed in to the same Coraltalk account in the same browser
+    2. You approved every permission on the Google consent screen, including ongoing access
+    3. Google did not show an access-denied error
+
+    **Solution**: Return to Integrations and choose **Connect with Google Classroom** again. If the school blocks the app, ask a Workspace admin to allow Coraltalk, then connect again.
+  </Accordion>
+
+  <Accordion title="Status says Needs attention">
+    **Check**:
+    1. The saved Google approval can no longer be refreshed
+    2. The teacher revoked Coraltalk in their Google account
+
+    **Solution**: Choose **Reconnect** on the Google Classroom row and approve access again.
+  </Accordion>
+
+  <Accordion title="A course is missing from the list">
+    **Check**:
+    1. The course state in Classroom is Active
+    2. The connected Google account is a teacher on that course
+    3. You are looking at the Google account you just connected, not a different teacher's courses
+
+    **Solution**: Open the course in Classroom as that teacher, confirm it is active, then refresh the course list in Coraltalk.
+  </Accordion>
+
+  <Accordion title="Students stay unmatched">
+    **Check**:
+    1. The student is enrolled on the Classroom course you selected
+    2. The email on the Coraltalk class list is the Classroom profile email, including the same domain
+    3. The student row has an email. A blank email cannot match
+
+    **Solution**: Fix the email and sync again, or link the student from the Google Classroom column on the class list.
+  </Accordion>
+
+  <Accordion title="Files are missing from import">
+    **Check**:
+    1. The file is a Drive file attached to coursework or course materials, not a link-only item
+    2. The type is PDF, Word, PowerPoint, or plain text
+    3. The connected teacher can open the file in Drive
+
+    **Solution**: Attach a supported file in Classroom, or upload the file directly to the Knowledge Library. Google Docs, Sheets, and Slides are left out of import.
+  </Accordion>
+
+  <Accordion title="Grades are not syncing">
+    **Check**:
+    1. The oral assessment shows a linked Classroom assignment, and that assignment was created from Coraltalk
+    2. The student is linked in the Google Classroom column
+    3. The evaluation status is completed and has an overall score
+    4. Auto-sync is on for automatic writes, or you used **Sync to Google Classroom**
+    5. The Google Classroom row still says **Connected**
+    6. Classroom has a submission record for that student on the coursework
+
+    **Solution**: Link the student if needed, then use **Sync to Google Classroom** on the submission. If the button says **Retry**, the last write failed and can be sent again.
+  </Accordion>
+
+  <Accordion title="The Classroom grade does not match the oral score">
+    **Check**:
+    1. Compare using overall score ÷ max score × Classroom points
+    2. Confirm the point value on the linked badge is the value you expect
+    3. A newer sync has not overwritten an older Classroom grade
+
+    **Solution**: Adjust the score in Coraltalk if the oral result should change, then sync that submission again.
+  </Accordion>
+</AccordionGroup>
+
+## Support
+
+<Card title="Need help with Google Classroom?" icon="life-ring">
+  Contact **support@coraltalk.com** with:
+  - The Google account email used to connect (the teacher's)
+  - School name and the Classroom course name
+  - Whether you are connecting, syncing the roster, importing files, or sending grades
+  - The exact status (**Connected**, **Not connected**, or **Needs attention**) and any error text on screen
+</Card>
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Canvas integration" icon="link" href="/integrations/canvas-integration">
+    Canvas LTI and REST setup
+  </Card>
+
+  <Card title="Moodle integration" icon="graduation-cap" href="/integrations/moodle-integration">
+    Moodle LTI SSO and REST setup
+  </Card>
+
+  <Card title="Brightspace integration" icon="school" href="/integrations/brightspace-integration">
+    Classlist, files, grade items, and grade sync
+  </Card>
+
+  <Card title="Troubleshooting" icon="wrench" href="/troubleshooting/common-issues">
+    Common issues and fixes
+  </Card>
+
+  <Card title="For teachers" icon="chalkboard-user" href="/getting-started/for-teachers">
+    Teacher onboarding guide
+  </Card>
+
+  <Card title="Oral assignments" icon="microphone" href="/assessments/oral-assignments">
+    Create and manage oral assessments
+  </Card>
+</CardGroup>

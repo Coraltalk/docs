@@ -1,0 +1,367 @@
+---
+title: "Brightspace integration"
+description: "Connect a teacher's D2L Brightspace account to sync the classlist, import course files, create grade items, and send oral grades and feedback back to the gradebook"
+icon: "link"
+---
+
+Connect a teacher's D2L Brightspace account so Coraltalk can bring in the classlist, import course files, create grade items, and send oral grades and feedback back to the gradebook.
+
+The teacher enters the school's Brightspace site address, signs in to Brightspace, and approves access once. Coraltalk keeps that approval, so roster sync, file import, and grade sync keep working after the teacher leaves the page. Each teacher connects their own Brightspace account.
+
+## Integration benefits
+
+<CardGroup cols={2}>
+  <Card title="Roster sync" icon="users">
+    Students on a Brightspace course classlist are matched to this Coraltalk class by email. Anyone still unmatched can be linked by hand on the class list.
+  </Card>
+
+  <Card title="Grade and feedback sync" icon="arrow-right-arrow-left">
+    Oral grades go to a numeric grade item in the Brightspace gradebook. The evaluation summary, strengths, and areas for improvement go with them as feedback.
+  </Card>
+
+  <Card title="Grade items from Coraltalk" icon="file-pen">
+    From an oral assessment, the teacher can create a numeric grade item in the course, or link a numeric grade item the course already has.
+  </Card>
+
+  <Card title="Materials import" icon="folder-open">
+    Files in the course Content area can be imported into the Knowledge Library when the file type is one Coraltalk can read.
+  </Card>
+</CardGroup>
+
+## Setup overview
+
+There is one connection method. Open the panel that matches what you need.
+
+<Tabs>
+  <Tab title="Connect with Brightspace">
+    **Site URL plus Brightspace sign-in**
+
+    - From **Integrations**, connect Brightspace and enter the school's site address
+    - Approve access on Brightspace's screen
+    - Coraltalk saves the connection and shows **Connected**
+    - Class list, Knowledge Library, and grade sync all use that connection
+
+    - **Where:** Class → Integrations → Brightspace
+    - **What you enter:** `https://yourschool.brightspace.com`, then your Brightspace login
+    - **Afterward:** Sync the class list, import files, and link an oral assessment
+  </Tab>
+
+  <Tab title="What students still do">
+    **Students stay in Coraltalk**
+
+    - Students use their Coraltalk login
+    - This connection does not sign them in from Brightspace
+    - No Coraltalk link is added to the course
+    - They join with the class link, class code, or an add from the teacher, the same way as a class that is not connected to Brightspace
+
+    See [Student experience](#student-experience) below.
+  </Tab>
+</Tabs>
+
+## Who should set this up?
+
+<AccordionGroup>
+  <Accordion title="Individual teachers (recommended)">
+    **Best for**: Teachers enrolled in the Brightspace courses
+
+    The teacher opens **Integrations** in the class and connects Brightspace with their own login. The connection belongs to that Coraltalk user. Another teacher in the same school connects their own Brightspace account. Teachers do not create API keys or paste tokens.
+  </Accordion>
+
+  <Accordion title="Brightspace administrators">
+    **Best for**: Schools where Brightspace blocks the sign-in
+
+    An admin is needed only when Brightspace blocks the sign-in. That happens when Coraltalk is not allowed on the school's site, or when the teacher's role cannot grant every permission Coraltalk asks for. After the admin fixes the app access or role permissions, the teacher connects again.
+
+    <Info>Contact Coraltalk support if your school needs the app registration details.</Info>
+  </Accordion>
+</AccordionGroup>
+
+## Prerequisites
+
+Before connecting:
+
+<Steps>
+  <Step title="Coraltalk teacher account">
+    Sign in to the class you want to connect. The Brightspace connection is saved on this teacher account.
+  </Step>
+
+  <Step title="Your Brightspace site address">
+    The https address you use to sign in to Brightspace, for example `https://yourschool.brightspace.com`.
+  </Step>
+
+  <Step title="A Brightspace role that can grant access">
+    Use an account enrolled in the courses, whose role allows reading courses, classlists, content, and users, and reading and writing grades.
+  </Step>
+
+  <Step title="Matching student emails">
+    Students should already be on the Coraltalk class list with the email Brightspace has for them.
+  </Step>
+</Steps>
+
+## Connect Brightspace
+
+<Steps>
+  <Step title="Open Integrations">
+    In the class, open **Integrations**. Brightspace is listed as "Import students and course materials, and send grades back."
+  </Step>
+
+  <Step title="Enter your Brightspace site URL">
+    Choose **Connect**, then type the school's address, such as `https://yourschool.brightspace.com`. Use https. Leave out the port number, extra paths, and IP addresses. Coraltalk keeps only the site address.
+  </Step>
+
+  <Step title="Choose Continue to Brightspace">
+    Coraltalk sends you to Brightspace. Sign in with your school account in the same browser where you use Coraltalk.
+  </Step>
+
+  <Step title="Approve every permission">
+    Allow Coraltalk to read your courses, classlists, course content, and user details, and to read and write grade items and grades. Coraltalk needs every one of them.
+  </Step>
+
+  <Step title="Confirm Connected">
+    Brightspace returns you to Coraltalk. The row shows **Connected** with your account name. Finish within 15 minutes of starting, or start again.
+  </Step>
+</Steps>
+
+## Permissions Brightspace asks for
+
+Your course list and enrollments, course classlists, content modules and topics, user details for student matching, your own profile, and read and write access to grade items and grade values.
+
+<Warning>
+If any one permission is refused, the connection stops and asks you to try again.
+</Warning>
+
+## Using the integration (teachers)
+
+After the account is connected, three actions are available in the class.
+
+### Sync the class list
+
+<Steps>
+  <Step title="Open Class list">
+    Choose **Sync with Brightspace**. The button appears after the account is connected.
+  </Step>
+
+  <Step title="Pick the course">
+    The list shows course offerings you are enrolled in. Active courses show by default. Search to find a course that has ended or that you cannot open. Choosing a course saves it as the default course for this class.
+  </Step>
+
+  <Step title="Review the match">
+    Coraltalk matches each class-list email against the classlist. It checks the Brightspace email first, then an org-defined ID that is an email, then a username equal to the part before @. Instructors, TAs, and other staff roles are left out. The result splits into matched, already linked, and unmatched.
+  </Step>
+
+  <Step title="Link anyone left over">
+    On the class list, the Brightspace column can link a Coraltalk student to a specific Brightspace user when nothing matched.
+  </Step>
+</Steps>
+
+### Import course materials
+
+<Steps>
+  <Step title="Open Knowledge Library">
+    In **Customize**, open the Knowledge Library and choose **Import from Brightspace**.
+  </Step>
+
+  <Step title="Select the course and the files">
+    Coraltalk lists file topics from every module and sub-module in the course Content area. Import the files you want in the library.
+  </Step>
+
+  <Step title="Use supported file types">
+    PDF, Word (.doc, .docx), PowerPoint (.pptx), and plain text (.txt) can be imported. The type is read from the file name. Links, web pages, quizzes, and other topic types are not files and are not listed.
+  </Step>
+</Steps>
+
+### Link an oral assessment and send grades
+
+<Steps>
+  <Step title="Open the oral assessment">
+    On the assessment, choose **Link to Brightspace**. The badge is available once Brightspace is connected.
+  </Step>
+
+  <Step title="Choose the Brightspace course">
+    If this class already has a default course, that course opens first. You can pick another course.
+  </Step>
+
+  <Step title="Create a grade item">
+    Choose **Create New Assignment**. The name starts as the oral assessment name. Points start at 100. **Create & Link** adds a numeric grade item to the gradebook with that maximum and links it. The item counts toward the final grade, has no category, and does not allow scores above the maximum. A grade item has no due date.
+  </Step>
+
+  <Step title="Or link an existing grade item">
+    The list shows the course's numeric grade items, including ones created in Brightspace. Pass/fail, letter, selectbox, and text items are left out, because Coraltalk sends points.
+  </Step>
+
+  <Step title="Turn on auto-sync if you want grades to move themselves">
+    The linked badge shows the grade item name, the point value, and an auto-sync switch. Auto-sync starts off. With it on, a completed evaluation writes the grade in the background. With it off, use **Sync to Brightspace** on a submission, or **Sync to Brightspace** on the results table for the grades that are not synced yet.
+  </Step>
+</Steps>
+
+## Student experience
+
+<Steps>
+  <Step title="Join the Coraltalk class">
+    The student joins with the class link, class code, or an add from the teacher, the same way as a class that is not connected to Brightspace.
+  </Step>
+
+  <Step title="Complete the oral assignment in Coraltalk">
+    The student opens Coraltalk and does the oral assessment there. Brightspace holds the grade item for that work.
+  </Step>
+
+  <Step title="See the grade and feedback in Brightspace">
+    After a sync, the points and written feedback are on the linked grade item. Students see them under Brightspace's normal grade visibility for that item.
+  </Step>
+</Steps>
+
+<Info>
+Students use their Coraltalk login. This connection does not sign them in from Brightspace and does not add a Coraltalk link to the course.
+</Info>
+
+## Grade sync behavior
+
+The number written to Brightspace is the Coraltalk overall score divided by the max score, multiplied by the grade item's points. A score of 8 out of 10 on a 100-point item is 80. If the evaluation has no max score, Coraltalk uses 10.
+
+| Event | Brightspace gradebook update |
+|-------|------------------------------|
+| Evaluation completes and auto-sync is on | Points and feedback (summary, strengths, areas for improvement) are written to the student's grade |
+| Auto-sync is off, or the score was changed without a new evaluation | No automatic write. Teacher uses **Sync to Brightspace** on the submission, or the bulk **Sync to Brightspace** button |
+| Teacher syncs again after the Coraltalk score changes | The new points and feedback replace what Coraltalk wrote before on that grade |
+| Grade item is hidden in Brightspace | The grade is still saved. Students see it when the item is made visible |
+| Student was not linked | That student's grade is skipped |
+| Grade item is not numeric | It cannot be linked for grade sync |
+
+<Warning>
+Coraltalk is the source of the score. A later sync from Coraltalk overwrites the points and feedback on that grade. Change the score in Coraltalk, then sync again, if the Brightspace grade should change. Edits made only in Brightspace are replaced the next time that student syncs.
+</Warning>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Coraltalk will not accept the site URL">
+    **Check**:
+    1. The address starts with `https://`
+    2. It is a normal domain, such as `yourschool.brightspace.com`, not an IP address or localhost
+    3. It has no port number or username in it
+
+    **Solution**: Copy the address from your Brightspace sign-in page, keep only `https://` and the domain, and continue again.
+  </Accordion>
+
+  <Accordion title="“Brightspace did not grant all the permissions Coraltalk needs”">
+    **Check**:
+    1. You approved every permission on the Brightspace screen
+    2. Your Brightspace role is allowed to grant read and write access to grades
+
+    **Solution**: Connect again and approve everything. If the screen still leaves permissions out, ask your Brightspace admin to allow them for your role.
+  </Accordion>
+
+  <Accordion title="“Brightspace did not allow ongoing access”">
+    **Check**:
+    1. Brightspace returned no long-term access for Coraltalk, so background grade sync could not work
+
+    **Solution**: Connect again and approve all permissions. If it repeats, contact Coraltalk support with your site URL.
+  </Accordion>
+
+  <Accordion title="“The Brightspace sign-in expired” or “could not be verified”">
+    **Check**:
+    1. You finished signing in within 15 minutes
+    2. Cookies are allowed for Coraltalk in this browser
+    3. The same Coraltalk account that started connecting finished it
+
+    **Solution**: Start the connection again from Integrations in one browser window.
+  </Accordion>
+
+  <Accordion title="“We couldn't complete the sign-in” or “couldn't read your profile”">
+    **Check**:
+    1. The site URL you typed is the same Brightspace site you signed in to
+    2. You did not sign in to a different school's Brightspace
+
+    **Solution**: Check the site URL and connect again. If it keeps failing, contact Coraltalk support.
+  </Accordion>
+
+  <Accordion title="Status says Needs attention">
+    **Check**:
+    1. Brightspace no longer accepts the saved approval. Access may have been revoked or expired
+
+    **Solution**: Choose **Reconnect** on the Brightspace row and approve access again.
+  </Accordion>
+
+  <Accordion title="A course is missing from the list">
+    **Check**:
+    1. You are enrolled in the course offering in Brightspace
+    2. The course is active and you can open it. Search by name to find ended or closed courses
+
+    **Solution**: Check the course enrollment and dates in Brightspace, then search for the course again in Coraltalk.
+  </Accordion>
+
+  <Accordion title="Students stay unmatched">
+    **Check**:
+    1. The student is on the course classlist, not only in a section of another course
+    2. The Coraltalk email matches the Brightspace email, or the Brightspace username equals the part before @
+    3. The student row in Coraltalk has an email
+
+    **Solution**: Fix the email and sync again, or link the student from the Brightspace column on the class list.
+  </Accordion>
+
+  <Accordion title="Files are missing from import">
+    **Check**:
+    1. The item is a file topic inside a module in Content, not a link or web page
+    2. The file name ends in .pdf, .doc, .docx, .pptx, or .txt
+    3. You can open that topic in Brightspace
+
+    **Solution**: Upload a supported file as a Content topic, or upload it directly to the Knowledge Library.
+  </Accordion>
+
+  <Accordion title="Grades are not syncing">
+    **Check**:
+    1. The oral assessment shows a linked numeric Brightspace grade item
+    2. The student is linked in the Brightspace column
+    3. The evaluation status is completed and has an overall score
+    4. Auto-sync is on for automatic writes, or you used **Sync to Brightspace**
+    5. The Brightspace row still says **Connected**
+
+    **Solution**: Link the student if needed, then use **Sync to Brightspace** on the submission. If the button says **Retry**, the last write failed and can be sent again.
+  </Accordion>
+
+  <Accordion title="Students can't see the grade">
+    **Check**:
+    1. The grade item is visible to students in Brightspace
+    2. Grade release settings for the course allow students to see it
+
+    **Solution**: Make the grade item visible in Brightspace. The grade Coraltalk wrote is already saved.
+  </Accordion>
+</AccordionGroup>
+
+## Support
+
+<Card title="Need help with Brightspace?" icon="life-ring">
+  Contact **support@coraltalk.com** with:
+  - Your Brightspace site URL
+  - School name and the Brightspace course name
+  - Whether you are connecting, syncing the roster, importing files, or sending grades
+  - The exact status (**Connected**, **Not connected**, or **Needs attention**) and any error text on screen
+</Card>
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Canvas integration" icon="link" href="/integrations/canvas-integration">
+    Canvas LTI and REST setup
+  </Card>
+
+  <Card title="Moodle integration" icon="graduation-cap" href="/integrations/moodle-integration">
+    Moodle LTI SSO and REST setup
+  </Card>
+
+  <Card title="Google Classroom" icon="google" href="/integrations/google-classroom-integration">
+    Roster, files, coursework, and grade sync
+  </Card>
+
+  <Card title="Troubleshooting" icon="wrench" href="/troubleshooting/common-issues">
+    Common issues and fixes
+  </Card>
+
+  <Card title="For teachers" icon="chalkboard-user" href="/getting-started/for-teachers">
+    Teacher onboarding guide
+  </Card>
+
+  <Card title="Oral assignments" icon="microphone" href="/assessments/oral-assignments">
+    Create and manage oral assessments
+  </Card>
+</CardGroup>

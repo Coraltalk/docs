@@ -29,14 +29,16 @@ mint dev
 ### Assessments (1 page)
 - **assessments/oral-assignments.mdx** — Create and manage AI-evaluated oral assessments
 
-### Integrations (2 pages)
+### Integrations (4 pages)
 - **integrations/canvas-integration.mdx** — Canvas LMS LTI 1.3 setup
 - **integrations/moodle-integration.mdx** — Moodle LTI 1.3 SSO + REST setup
+- **integrations/google-classroom-integration.mdx** — Google Classroom OAuth roster, files, and grade sync
+- **integrations/brightspace-integration.mdx** — D2L Brightspace OAuth classlist, files, and grade sync
 
 ### Help (1 page)
 - **troubleshooting/common-issues.mdx** — Comprehensive troubleshooting guide
 
-## Total: 10 Pages
+## Total: 12 Pages
 
 All pages include:
 - Rich Mintlify components (Steps, Accordions, Tabs, Cards)
