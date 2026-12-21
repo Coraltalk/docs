@@ -49,12 +49,7 @@
       },
       {
         "tab": "Changelog",
-        "groups": [
-          {
-            "group": "Release Notes",
-            "pages": ["changelog/releases"]
-          }
-        ]
+        "href": "https://app.coraltalk.com/changelog"
       },
       {
         "tab": "Platform APIs",
@@ -91,7 +86,7 @@
       "anchors": [
         {
           "anchor": "What's New",
-          "href": "/changelog/releases",
+          "href": "https://app.coraltalk.com/changelog",
           "icon": "sparkles"
         },
         {
