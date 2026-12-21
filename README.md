@@ -23,11 +23,11 @@ mint dev
 - **getting-started/for-teachers.mdx** — Complete teacher guide
 - **getting-started/for-students.mdx** — Complete student guide
 
-### Teaching Assistant (1 page)
-- **teaching-assistant/customize-ta.mdx** — Configure Coral's personality and behavior
-
-### Assessments (1 page)
+### Assessments & Feedback (4 pages)
 - **assessments/oral-assignments.mdx** — Create and manage AI-evaluated oral assessments
+- **assessments/roleplay.mdx** — Regular and case-study roleplay scenarios
+- **assessments/vid-tickets.mdx** — Asynchronous video prompts and peer replies
+- **assessments/feedback-voice.mdx** — Customize post-assessment written feedback tone and phrasing
 
 ### Integrations (4 pages)
 - **integrations/canvas-integration.mdx** — Canvas LMS LTI 1.3 setup

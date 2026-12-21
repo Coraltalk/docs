@@ -24,12 +24,13 @@
             ]
           },
           {
-            "group": "Teaching Assistant",
-            "pages": ["teaching-assistant/customize-ta"]
-          },
-          {
-            "group": "Assessments",
-            "pages": ["assessments/oral-assignments"]
+            "group": "Assessments & Feedback",
+            "pages": [
+              "assessments/oral-assignments",
+              "assessments/roleplay",
+              "assessments/vid-tickets",
+              "assessments/feedback-voice"
+            ]
           },
           {
             "group": "Integrations",
